@@ -1,0 +1,25 @@
+{
+  "_comment": "Single source of truth for release docs. Newest first. Regenerate docs with: python scripts/make_release.py",
+  "releases": [
+    {
+      "version": "v0.2.0",
+      "date": "2026-12-20",
+      "theme": "Project tracking & release machinery (SnD pattern)",
+      "epic": "E6",
+      "status": "Released",
+      "range": "55664ab..WORKTREE",
+      "summary": "The PM/BA-style tracking layer, ported from the SnD repo pattern:\n\n- **docs/ROADMAP.md** - release train, epics E1-E6, prioritized backlog, RAID risks, conventions\n- **CHANGELOG.md** - Keep-a-Changelog register with per-release commit ranges\n- **docs/RELEASE_PROCESS.md** - the commit+push release ritual (version levels, registry-first, tag-aligned ranges)\n- **docs/releases/** - releases.json register + generated per-release docs with full git-native file manifests\n- **docs/executive/** - CEO/COO/CIO briefs with auto-status blocks refreshed from the register\n- **scripts/make_release.py + make_exec_docs.py** - ported verbatim from SnD (repo-relative paths, SHA-256 aware)",
+      "verify": "Unit suite green: 3 passed. Generators run clean against the register; executive status blocks confirmed auto-written between markers. data/ artifacts excluded from git (regenerable from seed 42)."
+    },
+    {
+      "version": "v0.1.0",
+      "date": "2026-12-20",
+      "theme": "Foundation: local medallion pipeline (duckdb) + Fabric scaffold",
+      "epic": "E1",
+      "status": "Released",
+      "range": "ROOT..55664ab",
+      "summary": "The practice bench itself:\n\n- **fabric_tools/generate_data.py** - deterministic messy-orders generator (seed 42): 5,330 raw rows with planted dupes, bad dates, null prices, negative qtys, mixed-case products\n- **fabric_tools/pipeline.py** - duckdb medallion pipeline: bronze verbatim landing (parquet + ingested_at), silver gate (bad_date -> bad_qty -> null_price quarantine, dedupe/normalize), gold daily revenue + top products\n- **fabric/notebooks/** - the same pipeline as Fabric PySpark notebooks (01 bronze->silver, 02 silver->gold), attached-lakehouse pattern, nbformat 4.5, every cell compile-verified\n- **tests/test_pipeline_smoke.py** - end-to-end smoke test pinning the deterministic reference numbers\n- **docs/toolchain.md** - what runs where (Python 3.13 + duckdb native; zig 0.17.1 C/C++; Node.js bootstrap path; Azure/Fabric access notes)",
+      "verify": "Reference run: 5,330 raw -> 5,000 silver, 180 quarantined (81 bad_date / 60 null_price / 39 bad_qty), 331 gold days, 7 products, $1,689,914.49 revenue. Unit suite green: 3 passed. Notebooks compile-verified cell-by-cell."
+    }
+  ]
+}
