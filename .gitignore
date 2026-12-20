@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Generated data artifacts - regenerate with:
+#   python -m fabric_tools.generate_data --out data/orders_raw.csv
+#   python -m fabric_tools.pipeline --raw data/orders_raw.csv --workdir data
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet

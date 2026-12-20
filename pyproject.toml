@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fabric-tools"
+version = "0.2.0"
+description = "Medallion (bronze/silver/gold) pipeline: local duckdb practice and a Microsoft Fabric scaffold"
+readme = "README.md"
+requires-python = ">=3.11"
+# Pinned <2: Unsloth Studio's data-designer-engine requires duckdb<2.
+dependencies = ["duckdb>=1.5,<2"]
+
+[tool.setuptools]
+packages = ["fabric_tools"]
